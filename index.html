@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprinkle - Savings Goals</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <h1>💧 Sprinkle</h1>
+            <div class="total-balance">
+                <span class="label">Total Balance:</span>
+                <span class="amount" id="totalBalance">$0.00</span>
+            </div>
+        </header>
+
+        <!-- Welcome Screen (shown on first load) -->
+        <div id="welcomeScreen" class="welcome-screen hidden">
+            <div class="welcome-content">
+                <h2>Welcome to Sprinkle!</h2>
+                <p>Enter your current bank balance to get started:</p>
+                <div class="input-group">
+                    <span class="currency">$</span>
+                    <input type="number" id="initialBalance" placeholder="0.00" step="0.01" min="0">
+                </div>
+                <p class="help-text">This doesn't move real money—it's a visual planner to help you track savings goals.</p>
+                <button id="startBtn" class="btn btn-primary">Start</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div id="mainContent" class="main-content hidden">
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <button id="addGoalBtn" class="btn btn-primary">+ Add Goal</button>
+                <button id="addIncomeBtn" class="btn btn-secondary">💰 Add Income</button>
+                <button id="feedbackBtn" class="btn btn-secondary">💬 Share Feedback</button>
+                <button id="resetBtn" class="btn btn-danger">Reset App</button>
+            </div>
+
+            <!-- Bubble World -->
+            <div id="bubbleWorld" class="bubble-world">
+                <!-- Bubbles will be rendered here -->
+            </div>
+        </div>
+
+        <!-- Side Panel -->
+        <div id="sidePanel" class="side-panel">
+            <div class="side-panel-content">
+                <button id="closePanelBtn" class="close-btn">&times;</button>
+                <div id="panelContent">
+                    <!-- Dynamic content will be inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for Add Goal -->
+        <div id="addGoalModal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Create New Goal</h3>
+                <div class="form-group">
+                    <label>Goal Name:</label>
+                    <input type="text" id="goalName" placeholder="e.g., Vacation">
+                </div>
+                <div class="form-group">
+                    <label>Target Amount:</label>
+                    <div class="input-group">
+                        <span class="currency">$</span>
+                        <input type="number" id="goalTarget" placeholder="0.00" step="0.01" min="0.01">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Emoji:</label>
+                    <input type="text" id="goalEmoji" placeholder="🎯" maxlength="2">
+                </div>
+                <div class="modal-actions">
+                    <button id="cancelGoalBtn" class="btn btn-secondary">Cancel</button>
+                    <button id="createGoalBtn" class="btn btn-primary">Create Goal</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for Add Income -->
+        <div id="addIncomeModal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Add Income</h3>
+                <p class="help-text" style="margin-bottom: 15px;">Think of this as money arriving in your account—Sprinkle simulates how you'd divide it.</p>
+                <div class="form-group">
+                    <label>Income Amount:</label>
+                    <div class="input-group">
+                        <span class="currency">$</span>
+                        <input type="number" id="incomeAmount" placeholder="0.00" step="0.01" min="0.01">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Allocation Rules:</label>
+                    <div id="allocationRules">
+                        <!-- Allocation rules will be dynamically generated -->
+                    </div>
+                    <p class="help-text">Percentages will be normalized. Remainder goes to Available Funds.</p>
+                </div>
+                <div class="modal-actions">
+                    <button id="cancelIncomeBtn" class="btn btn-secondary">Cancel</button>
+                    <button id="addIncomeConfirmBtn" class="btn btn-primary">Add Income</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
